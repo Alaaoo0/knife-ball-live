@@ -1,16 +1,13 @@
+
 {
   "name": "knife-ball-live",
   "version": "1.0.0",
+  "description": "Knife Ball Live Game",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^4.19.2",
-    "socket.io": "^4.7.5",
-    "tiktok-live-connector": "^1.1.6"
-  },
-  "engines": {
-    "node": ">=18.0.0"
+    "express": "^4.21.2"
   }
 }
