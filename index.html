@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knife Ball Live</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#102b1d;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+header{padding:15px;background:#173d29}
+h2{margin:5px}
+.score{font-size:28px;color:#ffe36a}
+.game{
+height:75vh;
+min-height:450px;
+position:relative;
+overflow:hidden;
+background:linear-gradient(#174c32,#071d16);
+}
+.pole{
+position:absolute;
+left:50%;
+top:12%;
+height:65%;
+width:30px;
+transform:translateX(-50%);
+background:#79b94c;
+border-radius:20px;
+}
+.ball{
+position:absolute;
+left:50%;
+top:70%;
+width:48px;
+height:48px;
+transform:translateX(-50%);
+border-radius:50%;
+background:radial-gradient(circle at 30% 25%,#ffb0a0,#e32620 60%,#750000);
+}
+.knives{
+position:absolute;
+left:50%;
+top:30%;
+transform:translateX(-50%);
+font-size:28px;
+}
+.controls{padding:12px}
+button{
+padding:12px 20px;
+border:0;
+border-radius:10px;
+background:#e5b93d;
+font-weight:bold;
+margin:5px;
+}
+</style>
+</head>
+<body>
+<header>
+<h2>KNIFE BALL LIVE</h2>
+<div class="score">POINTS: <span id="score">0</span></div>
+<div>WINS: <span id="wins">0</span></div>
+</header>
+<div class="game">
+<div class="pole"></div>
+<div class="knives" id="knives">🔪</div>
+<div class="ball" id="ball"></div>
+</div>
+<div class="controls">
+<button onclick="add(20)">+20</button>
+<button onclick="add(100)">+100</button>
+<button onclick="add(500)">+500</button>
+<button onclick="add(-50)">-50</button>
+<button onclick="add(-100)">-100</button>
+</div>
+<script>
+let score=0;
+let wins=0;
+function add(n){
+score=Math.max(0,score+n);
+if(score>=10000){
+wins++;
+score=0;
+}
+document.getElementById('score').textContent=score;
+document.getElementById('wins').textContent=wins;
+document.getElementById('knives').textContent='🔪'.repeat(Math.min(20,Math.floor(score/100)+1));
+}
+</script>
+</body>
+</html>
