@@ -7,91 +7,130 @@
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-background:#102b1d;
-color:white;
-font-family:Arial;
-text-align:center;
+ margin:0;background:#071d16;color:white;
+ font-family:Arial,sans-serif;overflow:hidden
 }
-header{padding:15px;background:#173d29}
-h2{margin:5px}
-.score{font-size:28px;color:#ffe36a}
+header{
+ height:105px;background:#173d29;text-align:center;
+ padding:10px
+}
+h2{margin:2px;font-size:24px}
+.score{font-size:29px;color:#ffe36a;margin-top:5px}
+.wins{font-size:17px}
+.main{
+ display:flex;height:calc(100vh - 105px)
+}
 .game{
-height:75vh;
-min-height:450px;
-position:relative;
-overflow:hidden;
-background:linear-gradient(#174c32,#071d16);
+ flex:1;position:relative;overflow:hidden;
+ background:linear-gradient(#174c32,#09251b)
 }
 .pole{
-position:absolute;
-left:50%;
-top:12%;
-height:65%;
-width:30px;
-transform:translateX(-50%);
-background:#79b94c;
-border-radius:20px;
+ position:absolute;left:50%;top:13%;height:65%;
+ width:30px;transform:translateX(-50%);
+ border-radius:20px;background:#79b94c
 }
 .ball{
-position:absolute;
-left:50%;
-top:70%;
-width:48px;
-height:48px;
-transform:translateX(-50%);
-border-radius:50%;
-background:radial-gradient(circle at 30% 25%,#ffb0a0,#e32620 60%,#750000);
+ position:absolute;left:50%;top:72%;
+ width:62px;height:62px;transform:translateX(-50%);
+ border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#ffb0a0,#e32620 60%,#750000);
+ box-shadow:0 4px 12px #0008;
+ animation:bounce 2s ease-in-out infinite
+}
+@keyframes bounce{
+ 0%,100%{margin-top:0}
+ 50%{margin-top:-35px}
 }
 .knives{
-position:absolute;
-left:50%;
-top:30%;
-transform:translateX(-50%);
-font-size:28px;
+ position:absolute;left:50%;top:25%;
+ transform:translateX(-50%);
+ width:150px;text-align:center;
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:5px;font-size:27px
 }
-.controls{padding:12px}
-button{
-padding:12px 20px;
-border:0;
-border-radius:10px;
-background:#e5b93d;
-font-weight:bold;
-margin:5px;
+.gifts{
+ width:112px;flex-shrink:0;
+ background:#102d22;overflow-y:auto;
+ padding:7px 5px;text-align:center
 }
+.gifts h3{font-size:14px;margin:5px 0 9px}
+.gift{
+ width:100%;padding:9px 2px;margin:3px 0;
+ border:0;border-radius:8px;font-weight:bold;
+ font-size:14px;color:white
+}
+.plus{background:#187b45}
+.minus{background:#a52b2b}
+.gift:active{transform:scale(.94)}
+.note{font-size:10px;color:#b7c9bd;margin-top:8px}
 </style>
 </head>
 <body>
 <header>
 <h2>KNIFE BALL LIVE</h2>
 <div class="score">POINTS: <span id="score">0</span></div>
-<div>WINS: <span id="wins">0</span></div>
+<div class="wins">WINS: <span id="wins">0</span></div>
 </header>
-<div class="game">
-<div class="pole"></div>
-<div class="knives" id="knives">🔪</div>
-<div class="ball" id="ball"></div>
+
+<div class="main">
+ <div class="game">
+  <div class="pole"></div>
+  <div class="knives" id="knives">🔪</div>
+  <div class="ball"></div>
+ </div>
+
+ <aside class="gifts">
+  <h3>🎁 الهدايا</h3>
+  <div id="positive"></div>
+  <hr>
+  <div id="negative"></div>
+  <div class="note">اضغط للتجربة</div>
+ </aside>
 </div>
-<div class="controls">
-<button onclick="add(20)">+20</button>
-<button onclick="add(100)">+100</button>
-<button onclick="add(500)">+500</button>
-<button onclick="add(-50)">-50</button>
-<button onclick="add(-100)">-100</button>
-</div>
+
 <script>
 let score=0;
 let wins=0;
-function add(n){
-score=Math.max(0,score+n);
-if(score>=10000){
-wins++;
-score=0;
+
+const positive=[20,100,500,1000,2000,3000,5000];
+const negative=[50,100,500,1000,2000,3000,5000];
+
+function makeGift(value,container,isPositive){
+ const button=document.createElement("button");
+ button.className="gift "+(isPositive?"plus":"minus");
+ button.textContent=(isPositive?"+":"-")+value;
+ button.onclick=()=>receiveGift(isPositive?value:-value);
+ container.appendChild(button);
 }
-document.getElementById('score').textContent=score;
-document.getElementById('wins').textContent=wins;
-document.getElementById('knives').textContent='🔪'.repeat(Math.min(20,Math.floor(score/100)+1));
+
+positive.forEach(v=>makeGift(v,
+ document.getElementById("positive"),true));
+negative.forEach(v=>makeGift(v,
+ document.getElementById("negative"),false));
+
+makeGift("+1 WIN","",true);
+makeGift("-1 WIN","",false);
+
+function receiveGift(value){
+ if(value==="+1 WIN"){
+  wins++;
+ }else if(value==="-1 WIN"){
+  wins=Math.max(0,wins-1);
+ }else{
+  score=Math.max(0,score+Number(value));
+ }
+ update();
 }
+
+function update(){
+ document.getElementById("score").textContent=score;
+ document.getElementById("wins").textContent=wins;
+ const count=Math.max(1,Math.min(30,Math.floor(score/100)+1));
+ document.getElementById("knives").textContent=
+  "🔪".repeat(count);
+}
+
+window.receiveGift=receiveGift;
 </script>
 </body>
 </html>
